@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390" font-family="sans-serif" font-size="12">
+  <rect width="780" height="390" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">EBML の要素 = ID + データサイズ + データ</text>
+  <g stroke="#333">
+    <rect x="20" y="42" width="180" height="40" fill="#cfe3ff"/>
+    <rect x="200" y="42" width="180" height="40" fill="#fff6cc"/>
+    <rect x="380" y="42" width="380" height="40" fill="#d6f0d0"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="110" y="60">要素 ID (VINT)</text><text x="110" y="75" font-size="11">1〜4 バイト。マーカーごと ID</text>
+    <text x="290" y="60">データサイズ (VINT)</text><text x="290" y="75" font-size="11">1〜8 バイト。マーカーを除いた値</text>
+    <text x="570" y="60">データ</text><text x="570" y="75" font-size="11">master なら子要素の並び、それ以外は値</text>
+  </g>
+  <text x="20" y="114" fill="#333" font-weight="bold">VINT (可変長の整数): 先頭の 0 の数 + 1 がバイト数。最初の 1 (マーカー) の後が値</text>
+  <g font-family="monospace" font-size="12" fill="#222">
+    <text x="40" y="138">1 バイト  1xxx xxxx</text>
+    <text x="40" y="156">2 バイト  01xx xxxx xxxx xxxx</text>
+    <text x="40" y="174">3 バイト  001x xxxx …</text>
+    <text x="40" y="192">8 バイト  0000 0001 xxxx xxxx …</text>
+  </g>
+  <g fill="#333" font-size="11">
+    <text x="330" y="138">値は 7 ビット</text>
+    <text x="330" y="156">値は 14 ビット</text>
+    <text x="330" y="174">値は 21 ビット</text>
+    <text x="330" y="192">値は 56 ビット。データサイズの値が全部 1 なら「サイズ不明」</text>
+  </g>
+  <text x="20" y="228" fill="#333" font-weight="bold">vp8-opus.webm の実際の要素</text>
+  <g font-family="monospace" font-size="12">
+    <rect x="20" y="240" width="96" height="22" fill="#cfe3ff" stroke="#333"/><text x="68" y="256" text-anchor="middle">1a 45 df a3</text>
+    <rect x="116" y="240" width="30" height="22" fill="#fff6cc" stroke="#333"/><text x="131" y="256" text-anchor="middle">9f</text>
+    <rect x="146" y="240" width="120" height="22" fill="#d6f0d0" stroke="#333"/><text x="206" y="256" text-anchor="middle">42 86 81 01 …</text>
+    <rect x="20" y="274" width="96" height="22" fill="#cfe3ff" stroke="#333"/><text x="68" y="290" text-anchor="middle">42 86</text>
+    <rect x="116" y="274" width="30" height="22" fill="#fff6cc" stroke="#333"/><text x="131" y="290" text-anchor="middle">81</text>
+    <rect x="146" y="274" width="30" height="22" fill="#d6f0d0" stroke="#333"/><text x="161" y="290" text-anchor="middle">01</text>
+    <rect x="20" y="308" width="96" height="22" fill="#cfe3ff" stroke="#333"/><text x="68" y="324" text-anchor="middle">18 53 80 67</text>
+    <rect x="116" y="308" width="200" height="22" fill="#fff6cc" stroke="#333"/><text x="216" y="324" text-anchor="middle">01 00 00 00 00 00 1a ba</text>
+    <rect x="316" y="308" width="50" height="22" fill="#d6f0d0" stroke="#333"/><text x="341" y="324" text-anchor="middle">…</text>
+    <rect x="20" y="342" width="96" height="22" fill="#cfe3ff" stroke="#333"/><text x="68" y="358" text-anchor="middle">1f 43 b6 75</text>
+    <rect x="116" y="342" width="60" height="22" fill="#fff6cc" stroke="#333"/><text x="146" y="358" text-anchor="middle">58 0e</text>
+    <rect x="176" y="342" width="110" height="22" fill="#d6f0d0" stroke="#333"/><text x="231" y="358" text-anchor="middle">e7 81 00 …</text>
+  </g>
+  <g fill="#333" font-size="11">
+    <text x="390" y="256">EBML (master)。9f = 1 0011111 → サイズ 31</text>
+    <text x="390" y="290">EBMLVersion (uint)。サイズ 1、値 1</text>
+    <text x="390" y="324">Segment。8 バイトのサイズ 0x1aba = 6842</text>
+    <text x="390" y="358">Cluster。58 0e = 01 011000 00001110 → 6158</text>
+  </g>
+</svg>

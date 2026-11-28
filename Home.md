@@ -43,6 +43,7 @@ Composer を使わない場合は、IO_Matroska と IO_Bit のディレクトリ
 | [利用方](https://github.com/yoya/IO_Matroska/wiki/Usage) | 要素を読む・ブロックを読む・編集して書き出すコード例 |
 | [サンプル一覧](https://github.com/yoya/IO_Matroska/wiki/Samples) | `sample/` のスクリプト (matroskadump, matroskainfo, matroskaedit, matroskaextract, matroskarebuild) の使い方 |
 | [機能](https://github.com/yoya/IO_Matroska/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
+| [Matroska 形式](https://github.com/yoya/IO_Matroska/wiki/Format) | Matroska の構造の解説 (入門から実務まで、図付き) |
 
 # テスト
 
