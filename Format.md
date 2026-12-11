@@ -287,6 +287,22 @@ Matroska のファイルを読むプログラムでは、次の点に気を付�
 | `php sample/matroskadump.php -f in.mkv` | IO_Matroska で要素木を出す (`-v` で全要素の位置とサイズ、`-h` で 16 進ダンプ) |
 | `php sample/matroskainfo.php in.mkv` | トラックやタグの要約 |
 
+## EBML lacing を 03 85 BD C2 から手でほどく
+
+`full.mkv` の SimpleBlock にある lace header は `03 85 BD C2`。先頭の `03` はフレーム数から 1 を引いた値なので 4 フレームある。`85` の先頭のマーカーを外すと 5。これが最初の長さで、続く 2 個だけが符号付き差分になる。1 バイト VINT の差分は下位 7 ビットから 63 を引く。`BD` は `61 − 63 = −2`、`C2` は `66 − 63 = +3`。したがって長さは 5、3、6 バイト。
+
+4 番目の長さを表す VINT はない。ヘッダを除いたフレームデータ全長 16 から `5 + 3 + 6` を引くと 2 バイト残る。実体は `11111`、`222`、`333333`、`44`。先頭のサイズまで符号付きにしてしまうと、最初の 1 バイトから読み違える。[RFC 9559 の EBML lacing](https://www.rfc-editor.org/rfc/rfc9559.html#section-10.3.3)
+
+```mermaid
+flowchart TD
+A["85 → 5"] --> B["BD → 5 − 2 = 3"]
+B --> C["C2 → 3 + 3 = 6"]
+C --> E["残り 2 バイト"]
+D["全フレームで 16 バイト"] --> E
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_Matroska/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_Matroska/blob/master/tests/run.php)
+
 ## 仕様
 
 - [RFC 8794: Extensible Binary Meta Language](https://www.rfc-editor.org/rfc/rfc8794) (EBML。VINT、要素、型、CRC-32、Void)
